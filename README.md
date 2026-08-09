@@ -16,13 +16,19 @@ dependencies:
 
 ```sh
 shards install
-./scripts/download_ffi.sh   # fetches libhtml_to_markdown_ffi.so/.dylib/.dll
+lib/html-to-markdown/scripts/download_ffi.sh   # stages lib/html-to-markdown/.lib/
 ```
+
+> `shards install` clones the shard into `lib/html-to-markdown/`; `download_ffi.sh`
+> lives there and stages the native library into the shard's own `.lib/`.
 
 ## Usage
 
+Link against the staged native library (note the `lib/html-to-markdown/.lib` path —
+relative to your project root, not the shard):
+
 ```sh
-crystal build --link-flags="-L.lib -Wl,-rpath,$(pwd)/.lib" src/app.cr
+crystal build --link-flags="-L$PWD/lib/html-to-markdown/.lib -Wl,-rpath,$PWD/lib/html-to-markdown/.lib" src/app.cr
 ```
 
 ```crystal
