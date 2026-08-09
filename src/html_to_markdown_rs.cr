@@ -662,7 +662,19 @@ module HtmlToMarkdown
     # Additional meta tags not covered by specific fields
     # Keys are meta name/property attributes, values are content
     getter meta_tags : Hash(String, String) = {} of String => String
-    def initialize
+    def initialize(
+      @title : String? = nil,
+      @description : String? = nil,
+      @keywords : Array(String) = [] of String,
+      @author : String? = nil,
+      @canonical_url : String? = nil,
+      @base_href : String? = nil,
+      @language : String? = nil,
+      @text_direction : TextDirection? = nil,
+      @open_graph : Hash(String, String) = {} of String => String,
+      @twitter_card : Hash(String, String) = {} of String => String,
+      @meta_tags : Hash(String, String) = {} of String => String
+    )
     end
   end
 
@@ -682,7 +694,13 @@ module HtmlToMarkdown
     getter depth : UInt64 = 0
     # Byte offset in original HTML document
     getter html_offset : UInt64 = 0
-    def initialize
+    def initialize(
+      @level : UInt8 = 0,
+      @text : String = "",
+      @id : String? = nil,
+      @depth : UInt64 = 0,
+      @html_offset : UInt64 = 0
+    )
     end
   end
 
@@ -703,7 +721,14 @@ module HtmlToMarkdown
     getter rel : Array(String) = [] of String
     # Additional HTML attributes
     getter attributes : Hash(String, String) = {} of String => String
-    def initialize
+    def initialize(
+      @href : String = "",
+      @text : String = "",
+      @title : String? = nil,
+      @link_type : LinkType = LinkType::Anchor,
+      @rel : Array(String) = [] of String,
+      @attributes : Hash(String, String) = {} of String => String
+    )
     end
   end
 
@@ -725,7 +750,14 @@ module HtmlToMarkdown
     getter image_type : ImageType = ImageType::DataUri
     # Additional HTML attributes
     getter attributes : Hash(String, String) = {} of String => String
-    def initialize
+    def initialize(
+      @src : String = "",
+      @alt : String? = nil,
+      @title : String? = nil,
+      @dimensions : ImageDimensions? = nil,
+      @image_type : ImageType = ImageType::DataUri,
+      @attributes : Hash(String, String) = {} of String => String
+    )
     end
   end
 
@@ -741,7 +773,11 @@ module HtmlToMarkdown
     getter raw_json : String = ""
     # Schema type if detectable (e.g., "Article", "Event", "Product")
     getter schema_type : String?
-    def initialize
+    def initialize(
+      @data_type : StructuredDataType = StructuredDataType::JsonLd,
+      @raw_json : String = "",
+      @schema_type : String? = nil
+    )
     end
   end
 
@@ -761,7 +797,13 @@ module HtmlToMarkdown
     getter images : Array(ImageMetadata) = [] of ImageMetadata
     # Extracted structured data blocks
     getter structured_data : Array(StructuredData) = [] of StructuredData
-    def initialize
+    def initialize(
+      @document : DocumentMetadata = DocumentMetadata.from_json("{}"),
+      @headers : Array(HeaderMetadata) = [] of HeaderMetadata,
+      @links : Array(LinkMetadata) = [] of LinkMetadata,
+      @images : Array(ImageMetadata) = [] of ImageMetadata,
+      @structured_data : Array(StructuredData) = [] of StructuredData
+    )
     end
   end
 
@@ -917,7 +959,52 @@ module HtmlToMarkdown
     # See `HtmlVisitor`.
     @[JSON::Field(ignore: true)]
     getter visitor : VisitorHandle?
-    def initialize
+    def initialize(
+      @heading_style : HeadingStyle = HeadingStyle::Atx,
+      @list_indent_type : ListIndentType = ListIndentType::Spaces,
+      @list_indent_width : UInt64 = 2,
+      @bullets : String = "-*+",
+      @strong_em_symbol : String = "*",
+      @escape_asterisks : Bool = false,
+      @escape_underscores : Bool = false,
+      @escape_misc : Bool = false,
+      @escape_ascii : Bool = false,
+      @code_language : String = "",
+      @autolinks : Bool = true,
+      @default_title : Bool = false,
+      @br_in_tables : Bool = false,
+      @compact_tables : Bool = false,
+      @highlight_style : HighlightStyle = HighlightStyle::DoubleEqual,
+      @extract_metadata : Bool = true,
+      @whitespace_mode : WhitespaceMode = WhitespaceMode::Normalized,
+      @strip_newlines : Bool = false,
+      @wrap : Bool = false,
+      @wrap_width : UInt64 = 80,
+      @convert_as_inline : Bool = false,
+      @sub_symbol : String = "",
+      @sup_symbol : String = "",
+      @newline_style : NewlineStyle = NewlineStyle::Spaces,
+      @code_block_style : CodeBlockStyle = CodeBlockStyle::Backticks,
+      @keep_inline_images_in : Array(String) = [] of String,
+      @preprocessing : PreprocessingOptions = PreprocessingOptions.from_json("{}"),
+      @encoding : String = "utf-8",
+      @debug : Bool = false,
+      @strip_tags : Array(String) = [] of String,
+      @preserve_tags : Array(String) = [] of String,
+      @skip_images : Bool = false,
+      @url_escape_style : UrlEscapeStyle = UrlEscapeStyle::Angle,
+      @link_style : LinkStyle = LinkStyle::Inline,
+      @output_format : OutputFormat = OutputFormat::Markdown,
+      @include_document_structure : Bool = false,
+      @extract_images : Bool = false,
+      @max_image_size : UInt64 = 5242880,
+      @capture_svg : Bool = false,
+      @infer_dimensions : Bool = true,
+      @max_depth : UInt64? = nil,
+      @exclude_selectors : Array(String) = [] of String,
+      @tier_strategy : TierStrategy = TierStrategy::Auto,
+      @visitor : VisitorHandle? = nil
+    )
     end
   end
 
@@ -1016,7 +1103,52 @@ module HtmlToMarkdown
     # Optional override for [`ConversionOptions::visitor`].
     @[JSON::Field(ignore: true)]
     getter visitor : VisitorHandle?
-    def initialize
+    def initialize(
+      @heading_style : HeadingStyle? = nil,
+      @list_indent_type : ListIndentType? = nil,
+      @list_indent_width : UInt64? = nil,
+      @bullets : String? = nil,
+      @strong_em_symbol : String? = nil,
+      @escape_asterisks : Bool? = nil,
+      @escape_underscores : Bool? = nil,
+      @escape_misc : Bool? = nil,
+      @escape_ascii : Bool? = nil,
+      @code_language : String? = nil,
+      @autolinks : Bool? = nil,
+      @default_title : Bool? = nil,
+      @br_in_tables : Bool? = nil,
+      @compact_tables : Bool? = nil,
+      @highlight_style : HighlightStyle? = nil,
+      @extract_metadata : Bool? = nil,
+      @whitespace_mode : WhitespaceMode? = nil,
+      @strip_newlines : Bool? = nil,
+      @wrap : Bool? = nil,
+      @wrap_width : UInt64? = nil,
+      @convert_as_inline : Bool? = nil,
+      @sub_symbol : String? = nil,
+      @sup_symbol : String? = nil,
+      @newline_style : NewlineStyle? = nil,
+      @code_block_style : CodeBlockStyle? = nil,
+      @keep_inline_images_in : Array(String)? = nil,
+      @preprocessing : PreprocessingOptionsUpdate? = nil,
+      @encoding : String? = nil,
+      @debug : Bool? = nil,
+      @strip_tags : Array(String)? = nil,
+      @preserve_tags : Array(String)? = nil,
+      @skip_images : Bool? = nil,
+      @url_escape_style : UrlEscapeStyle? = nil,
+      @link_style : LinkStyle? = nil,
+      @output_format : OutputFormat? = nil,
+      @include_document_structure : Bool? = nil,
+      @extract_images : Bool? = nil,
+      @max_image_size : UInt64? = nil,
+      @capture_svg : Bool? = nil,
+      @infer_dimensions : Bool? = nil,
+      @max_depth : UInt64? = nil,
+      @exclude_selectors : Array(String)? = nil,
+      @tier_strategy : TierStrategy? = nil,
+      @visitor : VisitorHandle? = nil
+    )
     end
   end
 
@@ -1031,7 +1163,12 @@ module HtmlToMarkdown
     getter remove_navigation : Bool = true
     # Remove form elements (forms, inputs, buttons, etc.)
     getter remove_forms : Bool = true
-    def initialize
+    def initialize(
+      @enabled : Bool = true,
+      @preset : PreprocessingPreset = PreprocessingPreset::Standard,
+      @remove_navigation : Bool = true,
+      @remove_forms : Bool = true
+    )
     end
   end
 
@@ -1050,7 +1187,12 @@ module HtmlToMarkdown
     getter remove_navigation : Bool?
     # Optional form element removal override (forms, inputs, buttons, etc.)
     getter remove_forms : Bool?
-    def initialize
+    def initialize(
+      @enabled : Bool? = nil,
+      @preset : PreprocessingPreset? = nil,
+      @remove_navigation : Bool? = nil,
+      @remove_forms : Bool? = nil
+    )
     end
   end
 
@@ -1066,7 +1208,10 @@ module HtmlToMarkdown
     getter width : UInt32 = 0
     # Height in pixels.
     getter height : UInt32 = 0
-    def initialize
+    def initialize(
+      @width : UInt32 = 0,
+      @height : UInt32 = 0
+    )
     end
   end
 
@@ -1079,7 +1224,10 @@ module HtmlToMarkdown
     getter nodes : Array(DocumentNode) = [] of DocumentNode
     # The source format (always "html" for this crate).
     getter source_format : String?
-    def initialize
+    def initialize(
+      @nodes : Array(DocumentNode) = [] of DocumentNode,
+      @source_format : String? = nil
+    )
     end
   end
 
@@ -1107,7 +1255,14 @@ module HtmlToMarkdown
     # significance for the node type are collected. For example, heading nodes capture the `"id"`
     # attribute for anchor linking; other element-level attributes may be silently dropped.
     getter attributes : Hash(String, String)?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @content : NodeContent = NodeContent.from_json("{\"node_type\": \"heading\"}"),
+      @parent : UInt32? = nil,
+      @children : Array(UInt32) = [] of UInt32,
+      @annotations : Array(TextAnnotation) = [] of TextAnnotation,
+      @attributes : Hash(String, String)? = nil
+    )
     end
   end
 
@@ -1133,7 +1288,11 @@ module HtmlToMarkdown
     getter end_ : UInt32 = 0
     # The type of annotation.
     getter kind : AnnotationKind = AnnotationKind.from_json("{\"annotation_type\": \"bold\"}")
-    def initialize
+    def initialize(
+      @start : UInt32 = 0,
+      @end_ : UInt32 = 0,
+      @kind : AnnotationKind = AnnotationKind.from_json("{\"annotation_type\": \"bold\"}")
+    )
     end
   end
 
@@ -1148,7 +1307,10 @@ module HtmlToMarkdown
     getter key : String = ""
     # Metadata value.
     getter value : String = ""
-    def initialize
+    def initialize(
+      @key : String = "",
+      @value : String = ""
+    )
     end
   end
 
@@ -1193,7 +1355,13 @@ module HtmlToMarkdown
     getter tables : Array(TableData) = [] of TableData
     # Non-fatal processing warnings.
     getter warnings : Array(ProcessingWarning) = [] of ProcessingWarning
-    def initialize
+    def initialize(
+      @content : String? = nil,
+      @document : DocumentStructure? = nil,
+      @metadata : HtmlMetadata = HtmlMetadata.from_json("{}"),
+      @tables : Array(TableData) = [] of TableData,
+      @warnings : Array(ProcessingWarning) = [] of ProcessingWarning
+    )
     end
   end
 
@@ -1219,7 +1387,11 @@ module HtmlToMarkdown
     # The length of this vec is `≤ rows * cols`. An empty table (`rows == 0 || cols == 0`)
     # produces an empty vec.
     getter cells : Array(GridCell) = [] of GridCell
-    def initialize
+    def initialize(
+      @rows : UInt32 = 0,
+      @cols : UInt32 = 0,
+      @cells : Array(GridCell) = [] of GridCell
+    )
     end
   end
 
@@ -1238,7 +1410,14 @@ module HtmlToMarkdown
     getter col_span : UInt32 = 0
     # Whether this is a header cell (`<th>`).
     getter is_header : Bool = false
-    def initialize
+    def initialize(
+      @content : String = "",
+      @row : UInt32 = 0,
+      @col : UInt32 = 0,
+      @row_span : UInt32 = 0,
+      @col_span : UInt32 = 0,
+      @is_header : Bool = false
+    )
     end
   end
 
@@ -1249,7 +1428,10 @@ module HtmlToMarkdown
     getter grid : TableGrid = TableGrid.from_json("{}")
     # The markdown rendering of this table.
     getter markdown : String = ""
-    def initialize
+    def initialize(
+      @grid : TableGrid = TableGrid.from_json("{}"),
+      @markdown : String = ""
+    )
     end
   end
 
@@ -1274,7 +1456,10 @@ module HtmlToMarkdown
     getter message : String = ""
     # The category of warning.
     getter kind : WarningKind = WarningKind::ImageExtractionFailed
-    def initialize
+    def initialize(
+      @message : String = "",
+      @kind : WarningKind = WarningKind::ImageExtractionFailed
+    )
     end
   end
 
@@ -1285,7 +1470,7 @@ module HtmlToMarkdown
   # The handle may be cloned and shared across threads without additional
   # synchronisation on the caller's side.
   class VisitorHandle
-    # Wraps the owned FFI handle; do not construct directly.
+    # Wraps the FFI handle; do not construct directly.
     def initialize(@handle : Void*)
     end
     # Raw handle for passing back across the C ABI.
@@ -1329,7 +1514,14 @@ module HtmlToMarkdown
     getter parent_tag : String?
     # Whether this element is treated as inline vs block
     getter is_inline : Bool = false
-    def initialize
+    def initialize(
+      @node_type : NodeType = NodeType::Text,
+      @tag_name : String = "",
+      @depth : UInt64 = 0,
+      @index_in_parent : UInt64 = 0,
+      @parent_tag : String? = nil,
+      @is_inline : Bool = false
+    )
     end
   end
 
